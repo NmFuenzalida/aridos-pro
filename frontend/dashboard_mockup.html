@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Áridos Pro | Command Center</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1', // Indigo 500
+                            600: '#4f46e5', // Indigo 600
+                            900: '#312e81',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+
+        /* Thin Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
+        /* Tooltip Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tooltip-content {
+            display: none;
+            animation: fadeIn 0.15s ease-out forwards;
+        }
+
+        .group:hover .tooltip-content {
+            display: block;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#fcfcfc] dark:bg-[#09090b] text-slate-800 dark:text-zinc-100 font-sans antialiased h-screen flex overflow-hidden transition-colors duration-200 selection:bg-brand-500/20">
+
+    <!-- Sidebar -->
+    <aside
+        class="w-16 lg:w-20 h-full border-r border-slate-200 dark:border-zinc-800/80 bg-[#fcfcfc] dark:bg-[#09090b] flex flex-col items-center py-6 z-20 shrink-0">
+        <!-- Logo / Back to Home -->
+        <a href="index.html"
+            class="mb-8 w-10 h-10 bg-slate-50 dark:bg-zinc-900 rounded-xl flex items-center justify-center border border-slate-200 dark:border-zinc-800/60 shadow-sm hover:!bg-brand-50 hover:!border-brand-200 dark:hover:!bg-brand-900/20 dark:hover:!border-brand-500/30 transition-colors group/logo relative"
+            title="Volver a la Página Principal">
+            <span
+                class="material-symbols-outlined text-slate-700 dark:text-zinc-300 text-[22px] font-medium group-hover/logo:text-brand-500 transition-colors">grid_view</span>
+            <!-- Tooltip Flotante para el Logo -->
+            <div
+                class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover/logo:opacity-100 group-hover/logo:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                Volver al Inicio
+                <div
+                    class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                </div>
+            </div>
+        </a>
+
+        <nav class="flex-1 flex flex-col gap-4 w-full items-center">
+            <!-- Active Nav Item -->
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-zinc-800/80 border border-slate-200/60 dark:border-zinc-700 text-slate-900 dark:text-white transition-colors shadow-sm">
+                <span class="material-symbols-outlined icon-filled text-[20px]">dashboard</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Panel Principal
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Gestión de Tickets de Despacho
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">scale</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Control de Romana (Pesajes)
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+
+            <!-- Fuel Alert Nav Item -->
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">local_gas_station</span>
+                <div
+                    class="absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 dark:bg-red-500 rounded-full border border-white dark:border-zinc-950">
+                </div>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Rutas y Alertas de Combustible
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Inventario de Materiales
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+
+            <!-- Spacing -->
+            <div class="my-2 w-8 h-px bg-slate-200 dark:bg-zinc-800"></div>
+
+            <a href="#"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+                <span class="material-symbols-outlined text-[20px]">settings</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Configuración del Sistema
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+        </nav>
+
+        <div class="mt-auto flex flex-col gap-4 items-center">
+            <!-- Theme Toggle -->
+            <button id="themeToggleBtn"
+                class="group relative w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 dark:text-zinc-500 hover:bg-slate-50 dark:hover:bg-zinc-900/50 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors cursor-pointer">
+                <span id="themeIcon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+                <div
+                    class="absolute left-14 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Cambiar Tema (Claro/Oscuro)
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </button>
+
+            <a href="#"
+                class="group relative w-8 h-8 rounded-full overflow-hidden bg-slate-100 dark:bg-zinc-800 flex items-center justify-center border border-slate-300 dark:border-zinc-700 text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 transition-colors">
+                <span class="text-[10px] font-semibold">AP</span>
+                <div
+                    class="absolute left-12 top-1/2 -translate-y-1/2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 bg-slate-800 dark:bg-zinc-800 text-white text-xs font-medium px-2 py-1.5 rounded whitespace-nowrap shadow-xl border border-slate-700 dark:border-zinc-700 border-l-[3px] border-l-brand-500 z-50">
+                    Mi Perfil & Empresa
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 -left-1 w-2 h-2 bg-slate-800 dark:bg-zinc-800 border-t border-l border-slate-700 dark:border-zinc-700 -rotate-45">
+                    </div>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full bg-[#fcfcfc] dark:bg-[#09090b] overflow-hidden relative">
+
+        <!-- Header -->
+        <header
+            class="h-16 px-10 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800/80 bg-[#fcfcfc]/80 dark:bg-[#09090b]/80 backdrop-blur-sm z-10 shrink-0">
+            <div class="flex items-center gap-4">
+                <h1
+                    class="text-[13px] font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                    <span class="text-slate-500 dark:text-zinc-400 font-medium tracking-normal">Áridos Pro</span>
+                    <span class="text-slate-300 dark:text-zinc-600 font-light">/</span>
+                    Command Center
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <!-- Search -->
+                <div class="relative hidden sm:block group">
+                    <span
+                        class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-[50%] text-slate-400 dark:text-zinc-500 text-[16px] group-focus-within:text-brand-500 transition-colors">search</span>
+                    <input type="text" placeholder="Buscar tickets, patentes..."
+                        class="w-64 h-8 pl-8 pr-3 text-[13px] bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 rounded-lg text-slate-700 dark:text-zinc-300 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-slate-300 dark:focus:ring-zinc-700 shadow-sm transition-all" />
+                    <div class="absolute right-2 top-1/2 -translate-y-[50%] flex items-center gap-1">
+                        <kbd
+                            class="hidden xl:inline-block px-1.5 py-0.5 text-[9px] font-medium text-slate-400 dark:text-zinc-500 bg-slate-50 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded">⌘K</kbd>
+                    </div>
+                </div>
+
+                <div class="h-4 w-px bg-slate-200 dark:bg-zinc-800 hidden sm:block"></div>
+
+                <button
+                    class="h-8 px-3.5 flex items-center gap-1.5 bg-slate-900 dark:bg-white text-white dark:text-zinc-950 text-[13px] font-medium rounded-lg shadow-sm hover:bg-slate-800 dark:hover:bg-zinc-200 transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">add</span>
+                    Nuevo Despacho
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Area -->
+        <main class="flex-1 overflow-y-auto px-10 py-8 w-full max-w-[1400px] mx-auto">
+
+            <!-- Context & Status -->
+            <div class="flex justify-between items-end mb-6">
+                <div>
+                    <h2 class="text-[20px] font-semibold text-slate-900 dark:text-white tracking-tight">Resumen
+                        Operativo</h2>
+                    <p class="text-[13px] text-slate-500 dark:text-zinc-400 mt-0.5">Métricas de un turno de ejemplo
+                        (08:00 - 18:00)</p>
+                </div>
+                <!-- Status Badge -->
+                <div
+                    class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white dark:bg-zinc-900/50 border border-slate-200 dark:border-zinc-800 shadow-sm">
+                    <span class="text-[11px] font-medium text-slate-600 dark:text-zinc-300">Datos ficticios</span>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+
+                <!-- KPI 1 -->
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl p-5 shadow-soft transition-transform duration-150 relative cursor-pointer group hover:border-brand-500/50 dark:hover:border-brand-500/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Volumen</span>
+                        <span
+                            class="material-symbols-outlined text-[18px] text-slate-400 dark:text-zinc-500 group-hover:text-brand-500 transition-colors">layers</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h3 class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">4,285</h3>
+                        <span class="text-sm text-slate-500 dark:text-zinc-500 font-normal">ton</span>
+                    </div>
+                    <div class="mt-4 flex items-center gap-1 text-[12px] text-slate-600 dark:text-zinc-400">
+                        <span
+                            class="material-symbols-outlined text-[14px] text-slate-400 dark:text-zinc-500">trending_up</span>
+                        <span class="font-medium text-slate-900 dark:text-white">12.4%</span>
+                        <span>vs ayer</span>
+                    </div>
+
+                    <!-- Tooltip Flotante -->
+                    <div
+                        class="tooltip-content absolute z-50 top-[105%] left-0 w-64 p-3 bg-slate-800 dark:bg-zinc-800 text-white rounded-lg shadow-xl border border-slate-700 dark:border-zinc-700 text-xs leading-relaxed pointer-events-none">
+                        <div class="font-semibold text-brand-400 mb-1">Volumen Movilizado</div>
+                        Mide la cantidad total en toneladas de áridos (arena, grava, etc.) que ha salido de la cantera
+                        hoy. Es el pulso principal de producción e ingresos diarios.
+                        <div
+                            class="absolute -top-1.5 left-6 w-3 h-3 bg-slate-800 dark:bg-zinc-800 border-l border-t border-slate-700 dark:border-zinc-700 rotate-45">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl p-5 shadow-soft transition-transform duration-150 relative cursor-pointer group hover:border-brand-500/50 dark:hover:border-brand-500/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Flota
+                            Activa</span>
+                        <span
+                            class="material-symbols-outlined text-[18px] text-slate-400 dark:text-zinc-500 group-hover:text-brand-500 transition-colors">local_shipping</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h3 class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">24</h3>
+                        <span class="text-sm text-slate-500 dark:text-zinc-500 font-normal">/ 28</span>
+                    </div>
+                    <div class="mt-4 flex items-center gap-1 text-[12px] text-slate-600 dark:text-zinc-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span class="font-medium text-slate-900 dark:text-white">85%</span>
+                        <span>operatividad</span>
+                    </div>
+
+                    <!-- Tooltip Flotante -->
+                    <div
+                        class="tooltip-content absolute z-50 top-[105%] left-0 w-64 p-3 bg-slate-800 dark:bg-zinc-800 text-white rounded-lg shadow-xl border border-slate-700 dark:border-zinc-700 text-xs leading-relaxed pointer-events-none">
+                        <div class="font-semibold text-brand-400 mb-1">Operatividad de Flota</div>
+                        Muestra la salud del capital logístico. Si hay 28 camiones pero solo 24 operan, indica que 4
+                        están en taller o sin chofer asignado, reduciendo tu capacidad de venta.
+                        <div
+                            class="absolute -top-1.5 left-6 w-3 h-3 bg-slate-800 dark:bg-zinc-800 border-l border-t border-slate-700 dark:border-zinc-700 rotate-45">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl p-5 shadow-soft transition-transform duration-150 relative cursor-pointer group hover:border-brand-500/50 dark:hover:border-brand-500/50">
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-[11px] font-medium text-slate-500 dark:text-zinc-400 uppercase tracking-widest">Ciclo
+                            Carga</span>
+                        <span
+                            class="material-symbols-outlined text-[18px] text-slate-400 dark:text-zinc-500 group-hover:text-brand-500 transition-colors">schedule</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h3 class="text-3xl font-semibold text-slate-900 dark:text-white tracking-tight">18</h3>
+                        <span class="text-sm text-slate-500 dark:text-zinc-500 font-normal">min</span>
+                    </div>
+                    <div class="mt-4 flex items-center gap-1 text-[12px] text-slate-600 dark:text-zinc-400">
+                        <span
+                            class="material-symbols-outlined text-[14px] text-slate-400 dark:text-zinc-500">trending_down</span>
+                        <span class="font-medium text-slate-900 dark:text-white">-2m</span>
+                        <span>mejora vel.</span>
+                    </div>
+
+                    <!-- Tooltip Flotante -->
+                    <div
+                        class="tooltip-content absolute z-50 top-[105%] left-0 w-64 p-3 bg-slate-800 dark:bg-zinc-800 text-white rounded-lg shadow-xl border border-slate-700 dark:border-zinc-700 text-xs leading-relaxed pointer-events-none">
+                        <div class="font-semibold text-brand-400 mb-1">Eficiencia de Cantera</div>
+                        Calcula el tiempo promedio desde que el camión entra a la cantera hasta que sale lleno y pesado.
+                        A menor tiempo de ciclo, más viajes por día puede realizar cada camión.
+                        <div
+                            class="absolute -top-1.5 left-6 w-3 h-3 bg-slate-800 dark:bg-zinc-800 border-l border-t border-slate-700 dark:border-zinc-700 rotate-45">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ALERT KPI -->
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-red-200 dark:border-red-900/50 rounded-xl p-5 shadow-soft transition-transform duration-150 relative overflow-visible cursor-pointer group hover:border-red-500/50 dark:hover:border-red-500/50">
+                    <div class="absolute inset-x-0 top-0 h-1 bg-red-400/50 dark:bg-red-500/30"></div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span
+                            class="text-[11px] font-medium text-red-600 dark:text-red-400 uppercase tracking-widest flex items-center gap-1">
+                            Alerta Combustible
+                        </span>
+                        <span
+                            class="material-symbols-outlined text-[18px] text-red-500 dark:text-red-500/70 group-hover:scale-110 transition-transform">local_gas_station</span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <h3
+                            class="text-[22px] leading-tight font-semibold text-slate-900 dark:text-white tracking-tight">
+                            Anómalo</h3>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span
+                            class="text-[12px] font-mono font-medium text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded border border-slate-200 dark:border-zinc-700">DEMO-01</span>
+                        <span class="text-[12px] font-medium text-red-600 dark:text-red-400">+18% s/ est.</span>
+                    </div>
+
+                    <!-- Tooltip Flotante -->
+                    <div
+                        class="tooltip-content absolute z-50 top-[105%] left-0 w-64 p-3 bg-red-900 text-white rounded-lg shadow-xl border border-red-700 text-xs leading-relaxed pointer-events-none">
+                        <div class="font-semibold text-red-300 mb-1">Desvío de combustible</div>
+                        Para 120 km a 3 km/L se esperan 40 L. El consumo ingresado de 47,2 L supera la
+                        estimación en un 18 %, por encima de la tolerancia del 5 %.
+                        <div
+                            class="absolute -top-1.5 left-6 w-3 h-3 bg-red-900 border-l border-t border-red-700 rotate-45">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Inventory -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 h-[24rem]">
+
+                <!-- Chart -->
+                <div
+                    class="col-span-2 bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl p-6 shadow-soft flex flex-col relative">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Curva de Despachos</h3>
+                            <p class="text-[12px] text-slate-500 dark:text-zinc-400 mt-0.5">Toneladas por hora del turno de ejemplo
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button
+                                class="px-2.5 py-1 text-[11px] font-medium bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 rounded-md shadow-sm border border-slate-200 dark:border-zinc-700">Hoy</button>
+                            <button
+                                class="px-2.5 py-1 text-[11px] font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 transition-colors">7D</button>
+                            <button
+                                class="px-2.5 py-1 text-[11px] font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 transition-colors">30D</button>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full relative">
+                        <div class="absolute inset-0 pb-2">
+                            <canvas id="dispatchChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl p-6 shadow-soft flex flex-col">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Stock Actual</h3>
+                        <span
+                            class="material-symbols-outlined text-[18px] text-slate-400 dark:text-zinc-500 cursor-pointer">more_horiz</span>
+                    </div>
+
+                    <div class="flex flex-col justify-between flex-1 gap-4 pt-2">
+                        <!-- Item -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-[13px] font-medium text-slate-800 dark:text-zinc-200">Gravilla
+                                    3/4"</span>
+                                <span class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">850 / 1200
+                                    t</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 dark:bg-zinc-800/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-800 dark:bg-zinc-300 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-[13px] font-medium text-slate-800 dark:text-zinc-200">Arena
+                                    Gruesa</span>
+                                <span class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">320 / 1000
+                                    t</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 dark:bg-zinc-800/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-800 dark:bg-zinc-300 rounded-full" style="width: 32%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-[13px] font-medium text-slate-800 dark:text-zinc-200">Base
+                                    Estabilizada</span>
+                                <span class="text-[11px] text-slate-500 dark:text-zinc-400 font-mono">1840 / 2000
+                                    t</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-slate-100 dark:bg-zinc-800/80 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-800 dark:bg-zinc-300 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Warning Item -->
+                        <div class="group mt-auto pt-4 border-t border-slate-100 dark:border-zinc-800/80">
+                            <div class="flex justify-between items-end mb-2">
+                                <span class="text-[13px] font-medium text-red-600 dark:text-red-400">Polvo de
+                                    Roca</span>
+                                <span class="text-[11px] text-red-500 dark:text-red-400/80 font-mono font-medium">45 /
+                                    500 t</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-red-100 dark:bg-red-950/30 rounded-full overflow-hidden">
+                                <div class="h-full bg-red-500 dark:bg-red-500 rounded-full" style="width: 9%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="pt-4 pb-12">
+                <div class="flex justify-between items-center mb-4 px-1">
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Feed Global</h3>
+                    <div class="flex gap-2">
+                        <!-- Icon buttons -->
+                        <button
+                            class="h-7 w-7 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800 rounded transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">filter_list</span>
+                        </button>
+                        <button
+                            class="h-7 w-7 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800 rounded transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">more_horiz</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-[#18181b] border border-slate-200 dark:border-zinc-800/80 rounded-xl shadow-soft overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                            <thead>
+                                <tr
+                                    class="text-[11px] text-slate-500 dark:text-zinc-400 border-b border-slate-200 dark:border-zinc-800/80 bg-[#fcfcfc] dark:bg-[#09090b]/50">
+                                    <th class="px-5 py-3 font-medium">Hora</th>
+                                    <th class="px-5 py-3 font-medium">ID Ticket</th>
+                                    <th class="px-5 py-3 font-medium">Cliente / Operación</th>
+                                    <th class="px-5 py-3 font-medium">Identificador</th>
+                                    <th class="px-5 py-3 font-medium">Material</th>
+                                    <th class="px-5 py-3 font-medium text-right">Neto (Ton)</th>
+                                    <th class="px-5 py-3 font-medium text-center">Sync</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                class="text-[13px] divide-y divide-slate-100 dark:divide-zinc-800/50 text-slate-700 dark:text-zinc-300">
+                                <!-- Row 1 -->
+                                <tr
+                                    class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors group cursor-default">
+                                    <td class="px-5 py-3 text-slate-400 dark:text-zinc-500 font-mono text-[12px]">14:24
+                                    </td>
+                                    <td class="px-5 py-3 font-mono font-medium text-slate-900 dark:text-white">AP-9283
+                                    </td>
+                                    <td class="px-5 py-3"><span
+                                            class="font-medium text-slate-900 dark:text-white">Cliente de ejemplo A</span> <span
+                                            class="text-slate-400 dark:text-zinc-500 text-[12px] ml-1">Faena 01</span>
+                                    </td>
+                                    <td class="px-5 py-3">
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="material-symbols-outlined text-[16px] text-slate-400 dark:text-zinc-500">local_shipping</span>
+                                            <span class="font-mono text-[12px]">DEMO-01</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-3">Base Estabilizada</td>
+                                    <td
+                                        class="px-5 py-3 text-right font-mono font-medium text-slate-900 dark:text-white">
+                                        28.4</td>
+                                    <td class="px-5 py-3 text-center">
+                                        <span
+                                            class="inline-block w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 group-hover:bg-emerald-500 transition-colors"></span>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr
+                                    class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors group cursor-default">
+                                    <td class="px-5 py-3 text-slate-400 dark:text-zinc-500 font-mono text-[12px]">14:18
+                                    </td>
+                                    <td class="px-5 py-3 font-mono font-medium text-slate-900 dark:text-white">AP-9282
+                                    </td>
+                                    <td class="px-5 py-3"><span class="font-medium text-slate-900 dark:text-white">Cliente de ejemplo B</span> <span
+                                            class="text-slate-400 dark:text-zinc-500 text-[12px] ml-1">Faena 02</span>
+                                    </td>
+                                    <td class="px-5 py-3">
+                                        <div class="flex items-center gap-2">
+                                            <span
+                                                class="material-symbols-outlined text-[16px] text-slate-400 dark:text-zinc-500">person</span>
+                                            <span class="font-mono text-[12px]">DEMO-02</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-3">Gravilla 3/4"</td>
+                                    <td
+                                        class="px-5 py-3 text-right font-mono font-medium text-slate-900 dark:text-white">
+                                        12.2</td>
+                                    <td class="px-5 py-3 text-center">
+                                        <span
+                                            class="inline-block w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 group-hover:bg-emerald-500 transition-colors"></span>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr
+                                    class="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors group cursor-default">
+                                    <td class="px-5 py-3 text-slate-400 dark:text-zinc-500 font-mono text-[12px]">14:12
+                                    </td>
+                                    <td class="px-5 py-3 font-mono text-slate-400 dark:text-zinc-500">AP-PEND</td>
+                                    <td class="px-5 py-3"><span class="text-slate-600 dark:text-zinc-400">Cliente
+                                            Particular</span></td>
+                                    <td class="px-5 py-3 font-mono text-slate-400 dark:text-zinc-500 text-[12px]">S/P
+                                    </td>
+                                    <td class="px-5 py-3">Arena Fina</td>
+                                    <td
+                                        class="px-5 py-3 text-right font-mono font-medium text-slate-900 dark:text-white">
+                                        4.5</td>
+                                    <td class="px-5 py-3 text-center">
+                                        <span
+                                            class="inline-block w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-zinc-600 group-hover:bg-amber-500 transition-colors"
+                                            title="Offline Sync"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Theme & Chart Logic -->
+    <script>
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlEl = document.documentElement;
+
+        // Linear/Attio style - extremely minimal charting
+        function updateChartStyle(isDark) {
+            const chart = Chart.getChart("dispatchChart");
+            if (!chart) return;
+
+            const gridColor = isDark ? '#27272a' : '#f1f5f9'; // zinc-800 or slate-100
+            const textColor = isDark ? '#71717a' : '#94a3b8'; // zinc-500 or slate-400
+
+            // Tooltip colors
+            const tooltipBg = isDark ? '#18181b' : '#ffffff';
+            const tooltipBorder = isDark ? '#27272a' : '#e2e8f0';
+            const tooltipText = isDark ? '#e4e4e7' : '#0f172a';
+
+            Chart.defaults.color = textColor;
+            chart.options.scales.x.grid.color = 'transparent';
+            chart.options.scales.y.grid.color = gridColor;
+
+            chart.options.plugins.tooltip.backgroundColor = tooltipBg;
+            chart.options.plugins.tooltip.titleColor = tooltipText;
+            chart.options.plugins.tooltip.bodyColor = tooltipText;
+            chart.options.plugins.tooltip.borderColor = tooltipBorder;
+
+            // Adjust line colors for contrast
+            chart.data.datasets[0].borderColor = isDark ? '#a1a1aa' : '#1e293b'; // Main line: subtle light gray or dark blue
+            chart.data.datasets[1].borderColor = isDark ? '#3f3f46' : '#cbd5e1'; // Expected line: darker gray
+
+            // Minimal point styling
+            chart.data.datasets[0].pointBackgroundColor = isDark ? '#18181b' : '#ffffff';
+            chart.data.datasets[0].pointBorderColor = isDark ? '#a1a1aa' : '#1e293b';
+
+            chart.update();
+        }
+
+        themeBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            htmlEl.classList.toggle('light');
+
+            const isDark = htmlEl.classList.contains('dark');
+            themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+
+            updateChartStyle(isDark);
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const isDarkInit = htmlEl.classList.contains('dark');
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            // Initial variables
+            const textColorInit = isDarkInit ? '#71717a' : '#94a3b8';
+            Chart.defaults.color = textColorInit;
+
+            const ctx = document.getElementById('dispatchChart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
+                    datasets: [
+                        {
+                            label: 'Despacho Real (Tn)',
+                            data: [180, 420, 510, 480, 200, 150, 590, null],
+                            borderColor: '#1e293b', // Will change dynamically
+                            borderWidth: 1.5,
+                            pointBackgroundColor: '#ffffff',
+                            pointBorderColor: '#1e293b',
+                            pointBorderWidth: 1.5,
+                            pointRadius: 0, // Hidden until hover
+                            pointHoverRadius: 4,
+                            fill: false,
+                            tension: 0.3,
+                            cubicInterpolationMode: 'monotone'
+                        },
+                        {
+                            label: 'Proyección (Tn)',
+                            data: [200, 350, 480, 400, 250, 180, 400, 350],
+                            borderColor: '#cbd5e1',
+                            borderWidth: 1.5,
+                            borderDash: [4, 4],
+                            pointRadius: 0,
+                            pointHoverRadius: 0,
+                            fill: false,
+                            tension: 0.3,
+                            cubicInterpolationMode: 'monotone'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#ffffff',
+                            titleColor: '#0f172a',
+                            bodyColor: '#0f172a',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            cornerRadius: 6,
+                            displayColors: false,
+                            boxPadding: 4,
+                            bodyFont: {
+                                size: 12,
+                                weight: '500'
+                            },
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11 } },
+                            border: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#f1f5f9',
+                                drawBorder: false,
+                                lineWidth: 1,
+                            },
+                            ticks: {
+                                callback: function (value) { return value; },
+                                font: { size: 11 },
+                                maxTicksLimit: 5,
+                                padding: 10
+                            },
+                            border: { display: false }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index',
+                    }
+                }
+            });
+
+            if (!isDarkInit) {
+                themeIcon.textContent = 'dark_mode';
+            }
+            // Trigger style update immediately based on current class
+            updateChartStyle(isDarkInit);
+        });
+    </script>
+</body>
+
+</html>

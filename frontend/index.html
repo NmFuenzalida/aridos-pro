@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Áridos Pro | Prototipo de gestión de áridos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f5576c",
+            "secondary": "#667eea",
+            "background-light": "#fafafa",
+            "background-dark": "#0f172a",
+            "slate-custom": "#334155",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"]
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .glass-header {
+      background: rgba(250, 250, 250, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 87, 108, 0.1);
+    }
+
+    .technical-grid {
+      background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-custom dark:text-gray-300 font-display">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full z-50 glass-header dark:bg-background-dark/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div
+          class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded flex items-center justify-center text-white">
+          <span class="material-icons-outlined text-xl">local_shipping</span>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">ÁRIDOS PRO</span>
+      </div>
+      <a href="dashboard_mockup.html"
+        class="bg-primary text-white px-4 py-2 rounded font-medium text-sm hover:bg-primary/90 transition-colors">
+        Ver prototipo
+      </a>
+    </div>
+  </header>
+
+  <main class="pt-16">
+    <!-- Hero Section -->
+    <section class=" px-6 py-16 md:py-24 max-w-4xl mx-auto text-center">
+      <div
+        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 tracking-wide uppercase">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+        </span>
+        Prototipo de gestión de áridos
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.1] mb-6 tracking-tight">
+        Despachos y combustible en un solo lugar
+      </h1>
+
+      <p class="text-lg text-slate-600 dark:text-gray-400 mb-10 leading-relaxed max-w-2xl mx-auto">
+        Una propuesta para registrar despachos, consultar materiales y detectar desviaciones en el consumo
+        de combustible de cada camión.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#combustible"
+          class="w-full sm:w-auto bg-primary text-white px-8 py-4 rounded font-semibold text-base shadow-lg shadow-primary/20 hover:bg-primary/90 transition">
+          Ver cálculo de combustible
+        </a>
+        <a href="dashboard_mockup.html"
+          class="w-full sm:w-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-8 py-4 rounded font-semibold text-base hover:bg-slate-50 dark:hover:bg-slate-700 text-center transition">
+          Ver Dashboard
+        </a>
+      </div>
+    </section>
+
+    <!-- Product Mockup -->
+    <section class="px-4 pb-20">
+      <div
+        class="max-w-5xl mx-auto bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div
+          class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-4 py-2 flex items-center justify-between">
+          <div class="flex gap-1.5">
+            <div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+            <span class="material-icons-outlined text-[12px] text-emerald-500">check_circle</span>
+            DATOS FICTICIOS
+          </div>
+        </div>
+
+        <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Stats -->
+          <div class="md:col-span-2 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div
+                class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-700">
+                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Despachos Hoy</span>
+                <div class="text-2xl font-bold mt-1">87</div>
+                <div class="text-[10px] text-emerald-500 font-medium mt-1">↑ 8% vs ayer</div>
+              </div>
+              <div
+                class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-700">
+                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Ton. Despachadas</span>
+                <div class="text-2xl font-bold mt-1">2.4k</div>
+                <div class="text-[10px] text-slate-400 font-medium mt-1">Eficiencia: 94%</div>
+              </div>
+            </div>
+
+            <div class="p-4 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-lg border border-primary/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">Alertas de Combustible</span>
+                <span class="px-2 py-0.5 bg-primary/20 text-primary text-[10px] font-bold rounded">ACTIVO</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <div class="text-xl font-bold text-emerald-600">12</div>
+                  <div class="text-[9px] text-slate-500 uppercase">Normal</div>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-amber-600">3</div>
+                  <div class="text-[9px] text-slate-500 uppercase">Advertencia</div>
+                </div>
+                <div>
+                  <div class="text-xl font-bold text-red-600">1</div>
+                  <div class="text-[9px] text-slate-500 uppercase">Crítico</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-700 p-4">
+            <h4 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-widest">Actividad Reciente</h4>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5"></div>
+                <div>
+                  <p class="text-[11px] font-semibold">🚨 Alerta Combustible</p>
+                  <p class="text-[10px] text-slate-400">Camión DEMO-01 • +18% sobre estimado</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5"></div>
+                <div>
+                  <p class="text-[11px] font-semibold">Despacho Completado</p>
+                  <p class="text-[10px] text-slate-400">Arena gruesa • 18 t • Faena de ejemplo</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5"></div>
+                <div>
+                  <p class="text-[11px] font-semibold">Nuevo Pedido</p>
+                  <p class="text-[10px] text-slate-400">Cliente de ejemplo • Gravilla #67</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Feature: Fuel Alerts -->
+    <section id="combustible" class="bg-slate-900 text-white py-20 px-6 scroll-mt-16">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12">
+          <h2 class="text-2xl font-bold mb-4">Cómo se calcula una alerta</h2>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            La API compara el combustible registrado para el despacho con el consumo esperado para esa distancia.
+          </p>
+        </div>
+
+        <div class="relative space-y-8">
+          <div class="absolute left-4 top-0 bottom-0 w-px bg-slate-800"></div>
+
+          <div class="relative flex gap-6 items-start">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center z-10">
+              <span class="material-icons-outlined text-sm">local_gas_station</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Configuración de Camión</h3>
+              <p class="text-xs text-slate-400 mb-2">Define rendimiento esperado (km/l) y margen de tolerancia (%) para
+                cada unidad.</p>
+              <span
+                class="inline-block px-2 py-0.5 bg-slate-800 rounded text-[10px] font-mono text-primary border border-primary/20">PERSONALIZABLE</span>
+            </div>
+          </div>
+
+          <div class="relative flex gap-6 items-start">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center z-10 border border-slate-700">
+              <span class="material-icons-outlined text-sm text-primary">route</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Registro de Despacho</h3>
+              <p class="text-xs text-slate-400 mb-2">El sistema calcula consumo estimado según distancia y rendimiento
+                del camión.</p>
+              <span
+                class="inline-block px-2 py-0.5 bg-slate-800 rounded text-[10px] font-mono text-primary border border-primary/20">AUTO-CÁLCULO</span>
+            </div>
+          </div>
+
+          <div class="relative flex gap-6 items-start">
+            <div
+              class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center z-10 border border-slate-700">
+              <span class="material-icons-outlined text-sm text-primary">sync</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Cierre con Consumo Real</h3>
+              <p class="text-xs text-slate-400 mb-2">Operador ingresa consumo real al finalizar. Sistema compara contra
+                estimado.</p>
+              <span
+                class="inline-block px-2 py-0.5 bg-slate-800 rounded text-[10px] font-mono text-primary border border-primary/20">COMPARACIÓN</span>
+            </div>
+          </div>
+
+          <div class="relative flex gap-6 items-start">
+            <div
+              class="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center z-10 shadow-lg shadow-amber-500/20">
+              <span class="material-icons-outlined text-sm">warning</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white uppercase tracking-widest mb-1">Alerta Automática</h3>
+              <p class="text-xs text-slate-400 mb-2">Si la diferencia supera el margen configurado, la API marca el
+                despacho para revisión.</p>
+              <span
+                class="inline-block px-2 py-0.5 bg-amber-500/20 rounded text-[10px] font-mono text-amber-400 border border-amber-500/20">FUERA DE TOLERANCIA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules Grid -->
+    <section class="py-20 px-6 bg-background-light">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-slate-900 mb-4 tracking-tight">Módulos propuestos</h2>
+          <p class="text-slate-500 max-w-xl mx-auto text-sm">Gestión integral de operaciones para empresas de áridos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Fleet Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">local_shipping</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Gestión de Flota</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Control de camiones, rendimiento de combustible y
+              mantención preventiva.</p>
+          </div>
+
+          <!-- Dispatch Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">send</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Despachos</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Registro completo de entregas, distancias y consumos con
+              trazabilidad total.</p>
+          </div>
+
+          <!-- Alerts Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">notifications_active</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Alertas Inteligentes</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Notificaciones automáticas de desviaciones de combustible
+              y anomalías.</p>
+          </div>
+
+          <!-- Clients Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">business</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Clientes y Faenas</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Base de datos de clientes, obras y sitios de entrega
+              georreferenciados.</p>
+          </div>
+
+          <!-- Products Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">category</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Productos</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Catálogo de áridos: arenas, gravillas, bases
+              estabilizadas, etc.</p>
+          </div>
+
+          <!-- Analytics Module -->
+          <div
+            class="p-6 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 transition-all group">
+            <div
+              class="w-10 h-10 rounded bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors">
+              <span class="material-icons-outlined text-primary">analytics</span>
+            </div>
+            <h3 class="text-base font-bold mb-2">Reportes y Analítica</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Dashboards ejecutivos con KPIs de rendimiento y costos
+              operacionales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="py-20 px-6 technical-grid border-y border-slate-200 dark:border-slate-800 bg-white">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-12">Arquitectura del Sistema</h2>
+
+        <div class="flex flex-col items-center space-y-12">
+          <!-- Frontend -->
+          <div class="w-full max-w-sm p-4 bg-white border border-slate-300 rounded-lg shadow-sm">
+            <div class="text-[10px] font-mono text-slate-400 mb-2">FRONTEND_LAYER</div>
+            <div class="flex justify-between items-center px-4 py-2 bg-slate-50 rounded">
+              <span class="text-xs font-bold">HTML + TAILWIND CSS</span>
+              <span class="text-[10px] bg-secondary/20 text-secondary px-1.5 rounded">MAQUETA</span>
+            </div>
+          </div>
+
+          <!-- API Bridge -->
+          <div class="flex flex-col items-center">
+            <div class="h-12 w-px bg-slate-200"></div>
+            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+              <span class="material-icons-outlined text-primary text-lg">http</span>
+            </div>
+            <div class="h-12 w-px bg-slate-200"></div>
+          </div>
+
+          <!-- Backend -->
+          <div class="w-full max-w-sm p-4 bg-slate-900 text-white rounded-lg shadow-xl">
+            <div class="text-[10px] font-mono text-slate-500 mb-2">BACKEND_LAYER</div>
+            <div class="space-y-2">
+              <div class="flex justify-between items-center px-4 py-2 bg-slate-800 rounded">
+                <span class="text-xs font-bold text-white">FASTAPI + PYTHON</span>
+              </div>
+              <div class="flex justify-between items-center px-4 py-2 bg-slate-800 rounded">
+                <span class="text-xs font-bold text-white">POSTGRESQL 16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold mb-10 text-center">Preguntas Frecuentes</h2>
+      <div class="space-y-4">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h4 class="text-sm font-bold flex justify-between items-center cursor-pointer">
+            ¿Cómo se configuran las alertas de combustible?
+            <span class="material-icons-outlined text-slate-400">expand_more</span>
+          </h4>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            Para cada camión defines el rendimiento esperado (km por litro) y el margen de tolerancia (porcentaje). El
+            sistema compara automáticamente el consumo real vs estimado en cada despacho.
+          </p>
+        </div>
+
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h4 class="text-sm font-bold flex justify-between items-center cursor-pointer">
+            ¿El sistema es multi-empresa?
+            <span class="material-icons-outlined text-slate-400">expand_more</span>
+          </h4>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            El modelo reserva campos para identificar empresas. El inicio de sesión y el aislamiento de datos
+            entre empresas quedaron pendientes.
+          </p>
+        </div>
+
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h4 class="text-sm font-bold flex justify-between items-center cursor-pointer">
+            ¿Qué muestran las pantallas?
+            <span class="material-icons-outlined text-slate-400">expand_more</span>
+          </h4>
+          <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+            El panel muestra datos ficticios para ilustrar el flujo de trabajo. La API se puede probar por
+            separado en un entorno local.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-16 px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-2">
+          <div class="flex items-center gap-2 mb-6">
+            <div
+              class="w-6 h-6 bg-gradient-to-br from-primary to-secondary rounded flex items-center justify-center text-white">
+              <span class="material-icons-outlined text-sm">local_shipping</span>
+            </div>
+            <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">ÁRIDOS PRO</span>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
+            Sistema de gestión operacional para empresas de áridos con control inteligente de combustible y optimización
+            de flotas.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Producto</h5>
+          <ul class="space-y-2">
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Alertas de
+                Combustible</a></li>
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Gestión de Flota</a>
+            </li>
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Despachos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">Compañía</h5>
+          <ul class="space-y-2">
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Sobre nosotros</a></li>
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Soporte</a></li>
+            <li><a class="text-xs text-slate-600 hover:text-primary transition-colors" href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="max-w-6xl mx-auto mt-16 pt-8 border-t border-slate-100 dark:border-slate-900 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-[10px] text-slate-400">Áridos Pro · Prototipo</p>
+        <div class="flex gap-6">
+          <a class="text-[10px] text-slate-400 hover:text-primary" href="#">Privacidad</a>
+          <a class="text-[10px] text-slate-400 hover:text-primary" href="#">Términos</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+</body>
+
+</html>
